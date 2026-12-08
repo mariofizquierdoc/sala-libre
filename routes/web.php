@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\RoomController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
@@ -13,6 +14,19 @@ Route::middleware(['auth', 'password.changed'])
     ->name('admin.')
     ->group(function () {
         Route::inertia('/', 'admin/calendar')->name('calendar');
+
+        Route::controller(RoomController::class)
+            ->prefix('salas')
+            ->name('rooms.')
+            ->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::get('crear', 'create')->name('create');
+                Route::post('/', 'store')->name('store');
+                Route::get('{room}/editar', 'edit')->name('edit');
+                Route::put('{room}', 'update')->name('update');
+                Route::delete('{room}', 'destroy')->name('destroy');
+                Route::post('{room}/restaurar', 'restore')->name('restore')->withTrashed();
+            });
 
         Route::controller(AdminUserController::class)
             ->prefix('administradores')

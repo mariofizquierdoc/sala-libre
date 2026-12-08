@@ -21,6 +21,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $deleted_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ * @property-read int|null $future_bookings_count Only when loaded with withCount()
  */
 #[Fillable(['name', 'color', 'description'])]
 class Room extends Model
