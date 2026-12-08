@@ -1,10 +1,17 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\BookingApiController;
 use App\Http\Controllers\Admin\RoomController;
+use App\Http\Controllers\Api\PublicEventController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
+
+// Public, read-only event feed for the calendar.
+Route::get('api/eventos', [PublicEventController::class, 'index'])
+    ->middleware('throttle:120,1')
+    ->name('api.events');
 
 /*
 | Admin area: login required, and a temporary password must be changed first.
@@ -14,6 +21,18 @@ Route::middleware(['auth', 'password.changed'])
     ->name('admin.')
     ->group(function () {
         Route::inertia('/', 'admin/calendar')->name('calendar');
+
+        // JSON endpoints used by the admin calendar (session auth + CSRF).
+        Route::controller(BookingApiController::class)
+            ->prefix('api/reservas')
+            ->name('api.bookings.')
+            ->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::post('/', 'store')->name('store');
+                Route::get('{booking}', 'show')->name('show');
+                Route::patch('{booking}', 'update')->name('update');
+                Route::delete('{booking}', 'destroy')->name('destroy');
+            });
 
         Route::controller(RoomController::class)
             ->prefix('salas')
