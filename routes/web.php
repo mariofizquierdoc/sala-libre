@@ -16,7 +16,8 @@ Route::get('api/eventos', [PublicEventController::class, 'index'])
     ->name('api.events');
 
 /*
-| Admin area: login required, and a temporary password must be changed first.
+| Signed-in area: login required, and a temporary password must be changed first.
+| Every role uses the calendar; rooms and users are for administrators only.
 */
 Route::middleware(['auth', 'password.changed'])
     ->prefix('admin')
@@ -37,6 +38,7 @@ Route::middleware(['auth', 'password.changed'])
             });
 
         Route::controller(RoomController::class)
+            ->middleware('can:admin')
             ->prefix('salas')
             ->name('rooms.')
             ->group(function () {
@@ -50,6 +52,7 @@ Route::middleware(['auth', 'password.changed'])
             });
 
         Route::controller(AdminUserController::class)
+            ->middleware('can:admin')
             ->prefix('administradores')
             ->name('admins.')
             ->group(function () {

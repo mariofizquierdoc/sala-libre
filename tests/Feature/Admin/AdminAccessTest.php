@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Room;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
@@ -35,4 +36,44 @@ it('shares office settings with every page', function () {
             ->where('office.timezone', 'America/Guayaquil')
             ->where('office.businessHours.start', '08:00')
             ->has('office.roomColors', 10));
+});
+
+it('lets users into the calendar', function () {
+    $this->actingAs(User::factory()->usuario()->create())
+        ->get(route('admin.calendar'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page->component('admin/calendar'));
+});
+
+it('keeps users out of room and user management', function (string $method, string $route, bool $withRoom, bool $withUser) {
+    $room = Room::factory()->create();
+    $other = User::factory()->create();
+    $params = array_filter(['room' => $withRoom ? $room->id : null, 'user' => $withUser ? $other->id : null]);
+
+    $this->actingAs(User::factory()->usuario()->create())
+        ->json($method, route($route, $params))
+        ->assertForbidden();
+
+    expect($room->fresh()?->trashed())->toBeFalse();
+})->with([
+    ['GET', 'admin.rooms.index', false, false],
+    ['GET', 'admin.rooms.create', false, false],
+    ['POST', 'admin.rooms.store', false, false],
+    ['GET', 'admin.rooms.edit', true, false],
+    ['PUT', 'admin.rooms.update', true, false],
+    ['DELETE', 'admin.rooms.destroy', true, false],
+    ['POST', 'admin.rooms.restore', true, false],
+    ['GET', 'admin.admins.index', false, false],
+    ['GET', 'admin.admins.create', false, false],
+    ['POST', 'admin.admins.store', false, false],
+    ['GET', 'admin.admins.edit', false, true],
+    ['PUT', 'admin.admins.update', false, true],
+    ['PATCH', 'admin.admins.status', false, true],
+]);
+
+it('still lets admins manage rooms and users', function () {
+    $admin = User::factory()->create();
+
+    $this->actingAs($admin)->get(route('admin.rooms.index'))->assertOk();
+    $this->actingAs($admin)->get(route('admin.admins.index'))->assertOk();
 });
