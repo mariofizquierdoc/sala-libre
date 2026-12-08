@@ -179,7 +179,11 @@ export function BookingFormDialog({
                             {readOnly ? (
                                 <Input
                                     id="booking-room"
-                                    value={`${detail?.room} (eliminada)`}
+                                    value={
+                                        detail?.room_deleted
+                                            ? `${detail.room} (eliminada)`
+                                            : (detail?.room ?? '')
+                                    }
                                     readOnly
                                 />
                             ) : (
