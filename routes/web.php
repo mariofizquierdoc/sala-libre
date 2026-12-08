@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\BookingApiController;
+use App\Http\Controllers\Admin\CalendarController;
 use App\Http\Controllers\Admin\RoomController;
 use App\Http\Controllers\Api\PublicEventController;
 use App\Http\Controllers\PublicCalendarController;
@@ -21,7 +22,7 @@ Route::middleware(['auth', 'password.changed'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
-        Route::inertia('/', 'admin/calendar')->name('calendar');
+        Route::get('/', CalendarController::class)->name('calendar');
 
         // JSON endpoints used by the admin calendar (session auth + CSRF).
         Route::controller(BookingApiController::class)

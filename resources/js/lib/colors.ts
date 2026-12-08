@@ -11,9 +11,9 @@ export function contrastText(hex: string): string {
     const luminance =
         0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
 
-    // Contrast against white vs. against #111827.
+    // Contrast against white (luminance 1) vs. against #111827 (luminance ≈ 0.0118).
     const withWhite = 1.05 / (luminance + 0.05);
-    const withDark = (luminance + 0.05) / 0.0156;
+    const withDark = (luminance + 0.05) / (0.0118 + 0.05);
 
     return withWhite >= withDark ? '#ffffff' : '#111827';
 }

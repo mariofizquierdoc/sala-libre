@@ -17,6 +17,14 @@ export function formatDay(iso: string, office: OfficeConfig): string {
     return inOffice(iso, office).toFormat('ccc d LLL').replaceAll('.', '');
 }
 
+/** "lun 8 dic" for a plain date ("YYYY-MM-DD"). */
+export function formatDate(date: string, withYear = false): string {
+    return DateTime.fromISO(date)
+        .setLocale('es')
+        .toFormat(withYear ? 'ccc d LLL yyyy' : 'ccc d LLL')
+        .replaceAll('.', '');
+}
+
 /** "10:00–11:30" */
 export function formatTimeRange(
     startIso: string,

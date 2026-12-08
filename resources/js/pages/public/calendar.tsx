@@ -70,8 +70,14 @@ export default function PublicCalendar({ rooms, hasDeletedRooms }: Props) {
                         </Sheet>
 
                         <Button variant="ghost" size="sm" asChild>
-                            <Link href={login()}>
-                                <LogIn /> Acceso administradores
+                            <Link
+                                href={login()}
+                                aria-label="Acceso administradores"
+                            >
+                                <LogIn />
+                                <span className="hidden sm:inline">
+                                    Acceso administradores
+                                </span>
                             </Link>
                         </Button>
                     </div>
@@ -82,7 +88,7 @@ export default function PublicCalendar({ rooms, hasDeletedRooms }: Props) {
                         {filterPanel}
                     </aside>
 
-                    <main className="min-h-0 flex-1 p-2 md:p-4">
+                    <main className="min-h-0 min-w-0 flex-1 p-2 md:p-4">
                         <RoomCalendar
                             eventsUrl={events.url()}
                             visibleRoomIds={filter.visibleRoomIds}

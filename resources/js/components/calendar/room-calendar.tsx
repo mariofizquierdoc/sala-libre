@@ -243,6 +243,25 @@ function renderEvent(arg: EventContentArg) {
         );
     }
 
+    const minutes =
+        arg.event.start && arg.event.end
+            ? (arg.event.end.getTime() - arg.event.start.getTime()) / 60000
+            : 60;
+
+    // Short bookings: one line, room in the tooltip.
+    if (minutes < 60) {
+        return (
+            <div
+                className="truncate px-1 text-xs leading-tight"
+                title={`${arg.event.title} · ${props.room}`}
+            >
+                <span className="font-medium">{arg.timeText}</span>{' '}
+                <span className="font-semibold">{arg.event.title}</span>
+                <span className="opacity-90"> · {props.room}</span>
+            </div>
+        );
+    }
+
     return (
         <div className="flex h-full flex-col overflow-hidden px-1 py-0.5 text-xs leading-tight">
             <span className="font-medium">{arg.timeText}</span>

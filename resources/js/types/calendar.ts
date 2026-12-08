@@ -40,3 +40,44 @@ export type SelectedEvent = {
     color: string;
     props: EventProps;
 };
+
+export type EditScope = 'this' | 'following' | 'all';
+
+/** GET /admin/api/reservas/{id}: everything the edit form needs, in office time. */
+export type BookingDetail = {
+    id: number;
+    room_id: number;
+    room: string;
+    room_deleted: boolean;
+    date: string;
+    start_time: string;
+    end_time: string;
+    description: string;
+    editable: boolean;
+    created_by: string | null;
+    created_at: string | null;
+    updated_by: string | null;
+    updated_at: string | null;
+    series: {
+        id: number;
+        weekdays: number[];
+        start_date: string;
+        end_date: string;
+        count: number;
+    } | null;
+};
+
+/** Field values of the booking form (office time). */
+export type BookingFormValues = {
+    room_id: number | null;
+    date: string;
+    start_time: string;
+    end_time: string;
+    description: string;
+    repeat: boolean;
+    weekdays: number[];
+    until: string;
+    extend: boolean;
+    /** Series edits only. */
+    scope: EditScope;
+};
