@@ -48,4 +48,7 @@ return [
         '#4d7c0f', // olive
     ],
 
+    // Password reset needs working email: turn it off with PASSWORD_RESET_ENABLED=false.
+    'password_reset' => (bool) env('PASSWORD_RESET_ENABLED', true),
+
 ];
