@@ -57,7 +57,7 @@ final class BookingSeriesService
                 'created_by' => $by->id,
             ]);
 
-            $this->insertOccurrences($series, $occurrences, $by);
+            $this->insertOccurrences($series, $occurrences);
 
             return $series;
         });
@@ -182,7 +182,7 @@ final class BookingSeriesService
 
             $this->applyToRows($keep, $planned->all(), $input, $by);
             Booking::whereKey($remove->modelKeys())->delete();
-            $this->insertOccurrences($series, $extra, $by);
+            $this->insertOccurrences($series, $extra);
 
             return $keep->count() + count($extra);
         });
@@ -207,7 +207,9 @@ final class BookingSeriesService
                 'weekdays' => $series->weekdays,
                 'start_date' => $splitDate,
                 'end_date' => $series->end_date->toDateString(),
-                'created_by' => $by->id,
+                // The split keeps the original owner; $by is recorded as the editor.
+                'created_by' => $series->created_by,
+                'updated_by' => $by->id,
             ]);
 
             $series->update([
@@ -242,7 +244,7 @@ final class BookingSeriesService
     /**
      * @param  list<Occurrence>  $occurrences
      */
-    private function insertOccurrences(BookingSeries $series, array $occurrences, User $by): void
+    private function insertOccurrences(BookingSeries $series, array $occurrences): void
     {
         $now = now()->utc()->format('Y-m-d H:i:sP');
 
@@ -253,7 +255,7 @@ final class BookingSeriesService
             'ends_at' => $o->end->utc()->format('Y-m-d H:i:sP'),
             'description' => $series->description,
             'status' => 'approved',
-            'created_by' => $by->id,
+            'created_by' => $series->created_by,
             'created_at' => $now,
             'updated_at' => $now,
         ], $occurrences);

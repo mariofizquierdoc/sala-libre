@@ -19,7 +19,8 @@ class AdminEventResource extends PublicEventResource
     public function toArray(Request $request): array
     {
         $event = parent::toArray($request);
-        $editable = ! $this->room->trashed();
+        // Drag, resize and the edit form: room still active, and the user may change this booking.
+        $editable = ! $this->room->trashed() && $request->user()?->can('update', $this->resource) === true;
 
         $event['editable'] = $editable;
         $event['extendedProps'] += [
