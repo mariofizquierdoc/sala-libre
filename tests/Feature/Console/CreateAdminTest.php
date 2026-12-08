@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
@@ -12,6 +13,7 @@ it('creates an active admin', function () {
     $user = User::where('email', 'ana@oficina.ec')->firstOrFail();
 
     expect($user->is_active)->toBeTrue()
+        ->and($user->role)->toBe(UserRole::Admin)
         ->and($user->must_change_password)->toBeFalse()
         ->and(Hash::check('secreto-largo-123', $user->password))->toBeTrue();
 });

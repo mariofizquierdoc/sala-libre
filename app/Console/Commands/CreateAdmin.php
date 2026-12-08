@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Concerns\PasswordValidationRules;
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Validator;
@@ -47,6 +48,7 @@ class CreateAdmin extends Command
             'name' => $name,
             'email' => $email,
             'password' => $password,
+            'role' => UserRole::Admin,
             'is_active' => true,
             'must_change_password' => false,
         ])->forceFill(['email_verified_at' => now()])->save();
