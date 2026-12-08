@@ -4,9 +4,10 @@ use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\BookingApiController;
 use App\Http\Controllers\Admin\RoomController;
 use App\Http\Controllers\Api\PublicEventController;
+use App\Http\Controllers\PublicCalendarController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'welcome')->name('home');
+Route::get('/', PublicCalendarController::class)->name('home');
 
 // Public, read-only event feed for the calendar.
 Route::get('api/eventos', [PublicEventController::class, 'index'])

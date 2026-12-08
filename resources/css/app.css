@@ -141,3 +141,77 @@
         @apply bg-background text-foreground;
     }
 }
+
+/*
+ * FullCalendar, matched to the shadcn theme tokens.
+ */
+.sl-calendar .fc {
+    --fc-border-color: var(--border);
+    --fc-page-bg-color: var(--background);
+    --fc-neutral-bg-color: var(--muted);
+    --fc-today-bg-color: color-mix(in oklch, var(--primary) 6%, transparent);
+    --fc-now-indicator-color: #dc2626;
+    --fc-button-bg-color: var(--background);
+    --fc-button-border-color: var(--border);
+    --fc-button-text-color: var(--foreground);
+    --fc-button-hover-bg-color: var(--accent);
+    --fc-button-hover-border-color: var(--border);
+    --fc-button-active-bg-color: var(--accent);
+    --fc-button-active-border-color: var(--border);
+    --fc-highlight-color: color-mix(in oklch, var(--primary) 12%, transparent);
+    font-size: 0.875rem;
+}
+
+.sl-calendar .fc .fc-button {
+    border-radius: var(--radius-md);
+    font-size: 0.8125rem;
+    padding: 0.3rem 0.65rem;
+    text-transform: capitalize;
+}
+
+.sl-calendar .fc .fc-button:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
+}
+
+.sl-calendar .fc .fc-toolbar-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.sl-calendar .fc .fc-col-header-cell-cushion,
+.sl-calendar .fc .fc-daygrid-day-number {
+    color: var(--foreground);
+    text-transform: capitalize;
+}
+
+.sl-calendar .fc .fc-timegrid-slot-label-cushion {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+.sl-calendar .fc .fc-timegrid-event {
+    border-radius: var(--radius-sm);
+    box-shadow: 0 0 0 1px var(--background);
+    cursor: pointer;
+}
+
+.sl-calendar .fc .sl-event-deleted-room {
+    opacity: 0.55;
+    background-image: repeating-linear-gradient(
+        135deg,
+        transparent 0 6px,
+        rgb(255 255 255 / 0.25) 6px 12px
+    );
+}
+
+@media (max-width: 767px) {
+    .sl-calendar .fc .fc-toolbar {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .sl-calendar .fc .fc-toolbar-title {
+        font-size: 0.95rem;
+    }
+}
