@@ -4,21 +4,23 @@ import { toast } from 'sonner';
 import Heading from '@/components/heading';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { create, edit, index, status } from '@/routes/admin/admins';
+import { create, edit, index, status } from '@/routes/admin/users';
 
-type Admin = {
+type UserRow = {
     id: number;
     name: string;
     email: string;
+    role: 'admin' | 'user';
+    role_label: string;
     is_active: boolean;
     must_change_password: boolean;
     is_self: boolean;
 };
 
-export default function AdminsIndex({ admins }: { admins: Admin[] }) {
-    const setActive = (admin: Admin, active: boolean) => {
+export default function UsersIndex({ users }: { users: UserRow[] }) {
+    const setActive = (user: UserRow, active: boolean) => {
         router.patch(
-            status(admin.id).url,
+            status(user.id).url,
             { is_active: active },
             {
                 preserveScroll: true,
@@ -33,18 +35,18 @@ export default function AdminsIndex({ admins }: { admins: Admin[] }) {
 
     return (
         <>
-            <Head title="Administradores" />
+            <Head title="Usuarios" />
 
             <div className="space-y-6 p-4">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     <Heading
-                        title="Administradores"
-                        description="Todas las personas de esta lista pueden gestionar reservas, salas y administradores."
+                        title="Usuarios"
+                        description="Los administradores gestionan reservas, salas y usuarios. Los usuarios solo gestionan sus propias reservas."
                     />
                     <Button asChild>
                         <Link href={create()}>
                             <Plus />
-                            Nuevo administrador
+                            Nuevo usuario
                         </Link>
                     </Button>
                 </div>
@@ -59,6 +61,7 @@ export default function AdminsIndex({ admins }: { admins: Admin[] }) {
                                 <th className="px-4 py-2 font-medium">
                                     Correo electrónico
                                 </th>
+                                <th className="px-4 py-2 font-medium">Rol</th>
                                 <th className="px-4 py-2 font-medium">
                                     Estado
                                 </th>
@@ -66,26 +69,37 @@ export default function AdminsIndex({ admins }: { admins: Admin[] }) {
                             </tr>
                         </thead>
                         <tbody>
-                            {admins.map((admin) => (
-                                <tr key={admin.id} className="border-t">
+                            {users.map((user) => (
+                                <tr key={user.id} className="border-t">
                                     <td className="px-4 py-3">
-                                        {admin.name}
-                                        {admin.is_self && (
+                                        {user.name}
+                                        {user.is_self && (
                                             <span className="ml-2 text-muted-foreground">
                                                 (tú)
                                             </span>
                                         )}
                                     </td>
-                                    <td className="px-4 py-3">{admin.email}</td>
+                                    <td className="px-4 py-3">{user.email}</td>
+                                    <td className="px-4 py-3">
+                                        <Badge
+                                            variant={
+                                                user.role === 'admin'
+                                                    ? 'default'
+                                                    : 'outline'
+                                            }
+                                        >
+                                            {user.role_label}
+                                        </Badge>
+                                    </td>
                                     <td className="space-x-2 px-4 py-3">
-                                        {admin.is_active ? (
+                                        {user.is_active ? (
                                             <Badge>Activo</Badge>
                                         ) : (
                                             <Badge variant="secondary">
                                                 Inactivo
                                             </Badge>
                                         )}
-                                        {admin.must_change_password && (
+                                        {user.must_change_password && (
                                             <Badge variant="outline">
                                                 Contraseña temporal pendiente
                                             </Badge>
@@ -98,19 +112,19 @@ export default function AdminsIndex({ admins }: { admins: Admin[] }) {
                                                 size="sm"
                                                 asChild
                                             >
-                                                <Link href={edit(admin.id)}>
+                                                <Link href={edit(user.id)}>
                                                     <Pencil />
                                                     Editar
                                                 </Link>
                                             </Button>
-                                            {!admin.is_self &&
-                                                (admin.is_active ? (
+                                            {!user.is_self &&
+                                                (user.is_active ? (
                                                     <Button
                                                         variant="outline"
                                                         size="sm"
                                                         onClick={() =>
                                                             setActive(
-                                                                admin,
+                                                                user,
                                                                 false,
                                                             )
                                                         }
@@ -123,7 +137,7 @@ export default function AdminsIndex({ admins }: { admins: Admin[] }) {
                                                         size="sm"
                                                         onClick={() =>
                                                             setActive(
-                                                                admin,
+                                                                user,
                                                                 true,
                                                             )
                                                         }
@@ -143,6 +157,6 @@ export default function AdminsIndex({ admins }: { admins: Admin[] }) {
     );
 }
 
-AdminsIndex.layout = {
-    breadcrumbs: [{ title: 'Administradores', href: index() }],
+UsersIndex.layout = {
+    breadcrumbs: [{ title: 'Usuarios', href: index() }],
 };

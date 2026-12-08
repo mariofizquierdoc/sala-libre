@@ -32,15 +32,13 @@ import { UserMenuContent } from '@/components/user-menu-content';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { useInitials } from '@/hooks/use-initials';
 import { cn, toUrl } from '@/lib/utils';
-import { adminFooterNavItems, adminNavItems } from '@/lib/admin-nav';
+import { adminFooterNavItems, useMainNavItems } from '@/lib/admin-nav';
 import { calendar } from '@/routes/admin';
 import type { BreadcrumbItem } from '@/types';
 
 type Props = {
     breadcrumbs?: BreadcrumbItem[];
 };
-
-const mainNavItems = adminNavItems;
 
 const rightNavItems = adminFooterNavItems;
 
@@ -49,6 +47,7 @@ const activeItemStyles =
 
 export function AppHeader({ breadcrumbs = [] }: Props) {
     const page = usePage();
+    const mainNavItems = useMainNavItems();
     const { auth } = page.props;
     const getInitials = useInitials();
     const { isCurrentUrl, whenCurrentUrl } = useCurrentUrl();

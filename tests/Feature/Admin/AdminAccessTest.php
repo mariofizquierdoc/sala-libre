@@ -63,17 +63,25 @@ it('keeps users out of room and user management', function (string $method, stri
     ['PUT', 'admin.rooms.update', true, false],
     ['DELETE', 'admin.rooms.destroy', true, false],
     ['POST', 'admin.rooms.restore', true, false],
-    ['GET', 'admin.admins.index', false, false],
-    ['GET', 'admin.admins.create', false, false],
-    ['POST', 'admin.admins.store', false, false],
-    ['GET', 'admin.admins.edit', false, true],
-    ['PUT', 'admin.admins.update', false, true],
-    ['PATCH', 'admin.admins.status', false, true],
+    ['GET', 'admin.users.index', false, false],
+    ['GET', 'admin.users.create', false, false],
+    ['POST', 'admin.users.store', false, false],
+    ['GET', 'admin.users.edit', false, true],
+    ['PUT', 'admin.users.update', false, true],
+    ['PATCH', 'admin.users.status', false, true],
 ]);
 
 it('still lets admins manage rooms and users', function () {
     $admin = User::factory()->create();
 
     $this->actingAs($admin)->get(route('admin.rooms.index'))->assertOk();
-    $this->actingAs($admin)->get(route('admin.admins.index'))->assertOk();
+    $this->actingAs($admin)->get(route('admin.users.index'))->assertOk();
 });
+
+it('tells the frontend whether the user is an admin', function (bool $admin) {
+    $user = $admin ? User::factory()->create() : User::factory()->usuario()->create();
+
+    $this->actingAs($user)
+        ->get(route('admin.calendar'))
+        ->assertInertia(fn (Assert $page) => $page->where('auth.isAdmin', $admin));
+})->with([true, false]);

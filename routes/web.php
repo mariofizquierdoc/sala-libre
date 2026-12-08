@@ -1,9 +1,9 @@
 <?php
 
-use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\BookingApiController;
 use App\Http\Controllers\Admin\CalendarController;
 use App\Http\Controllers\Admin\RoomController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Api\PublicEventController;
 use App\Http\Controllers\PublicCalendarController;
 use Illuminate\Support\Facades\Route;
@@ -51,10 +51,10 @@ Route::middleware(['auth', 'password.changed'])
                 Route::post('{room}/restaurar', 'restore')->name('restore')->withTrashed();
             });
 
-        Route::controller(AdminUserController::class)
+        Route::controller(UserController::class)
             ->middleware('can:admin')
-            ->prefix('administradores')
-            ->name('admins.')
+            ->prefix('usuarios')
+            ->name('users.')
             ->group(function () {
                 Route::get('/', 'index')->name('index');
                 Route::get('crear', 'create')->name('create');
@@ -63,6 +63,9 @@ Route::middleware(['auth', 'password.changed'])
                 Route::put('{user}', 'update')->name('update');
                 Route::patch('{user}/estado', 'updateStatus')->name('status');
             });
+
+        // v1 called this page "Administradores".
+        Route::redirect('administradores', '/admin/usuarios');
     });
 
 require __DIR__.'/settings.php';
