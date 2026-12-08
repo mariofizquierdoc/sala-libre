@@ -90,7 +90,7 @@ class Booking extends Model
      * Bookings in the given room that overlap [start, end). Touching edges do not overlap.
      *
      * @param  Builder<Booking>  $query
-     * @param  list<int>  $excludeIds
+     * @param  array<int|string>  $excludeIds
      */
     public function scopeOverlapping(Builder $query, int $roomId, CarbonInterface $start, CarbonInterface $end, array $excludeIds = []): void
     {
