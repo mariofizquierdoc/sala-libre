@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsurePasswordResetEnabled;
 use Laravel\Fortify\Features;
 
 return [
@@ -101,7 +102,7 @@ return [
     |
     */
 
-    'middleware' => ['web'],
+    'middleware' => ['web', EnsurePasswordResetEnabled::class],
 
     /*
     |--------------------------------------------------------------------------
@@ -144,7 +145,8 @@ return [
 
     // Sala Libre v1: no public registration, email verification, 2FA or passkeys.
     // Admins are created by other admins (or `php artisan app:create-admin`).
-    // Password reset needs working email: turn it off with PASSWORD_RESET_ENABLED=false.
-    'features' => env('PASSWORD_RESET_ENABLED', true) ? [Features::resetPasswords()] : [],
+    // The reset routes are always registered (the frontend build generates helpers from them);
+    // sala_libre.password_reset decides whether they answer. See EnsurePasswordResetEnabled.
+    'features' => [Features::resetPasswords()],
 
 ];
