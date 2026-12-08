@@ -162,8 +162,9 @@ export function BookingFormDialog({
                     <Alert>
                         <Lock />
                         <AlertDescription>
-                            La sala de esta reserva fue eliminada. Restáurala en
-                            «Salas» para poder editarla.
+                            {detail.room_deleted
+                                ? 'La sala de esta reserva fue eliminada. Un administrador puede restaurarla en «Salas» para editarla.'
+                                : `Esta reserva la creó ${detail.created_by ?? 'otra persona'}. Solo esa persona o un administrador puede modificarla.`}
                         </AlertDescription>
                     </Alert>
                 )}
