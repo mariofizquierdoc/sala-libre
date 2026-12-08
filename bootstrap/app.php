@@ -31,6 +31,10 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         $middleware->redirectGuestsTo(fn () => route('login'));
+
+        // Signed-in users opening a guest page (login, forgot password) go to the panel. Without
+        // this, Laravel falls back to the route named "home", which is the public calendar.
+        $middleware->redirectUsersTo(fn () => route('admin.calendar'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

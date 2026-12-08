@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import { Filter, LogIn } from 'lucide-react';
 import { useState } from 'react';
 import AppLogoIcon from '@/components/app-logo-icon';
@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/sheet';
 import { useRoomFilter } from '@/hooks/use-room-filter';
 import { login } from '@/routes';
+import { calendar } from '@/routes/admin';
 import { events } from '@/routes/api';
 import type { RoomOption, SelectedEvent } from '@/types/calendar';
 
@@ -26,6 +27,9 @@ type Props = {
 export default function PublicCalendar({ rooms, hasDeletedRooms }: Props) {
     const filter = useRoomFilter(rooms);
     const [selected, setSelected] = useState<SelectedEvent | null>(null);
+    // auth.user is null for guests (the shared type assumes a signed-in page).
+    const signedIn = usePage().props.auth.user != null;
+    const panelLabel = signedIn ? 'Ir al panel' : 'Acceso administradores';
 
     const filterPanel = (
         <RoomFilter
@@ -71,12 +75,12 @@ export default function PublicCalendar({ rooms, hasDeletedRooms }: Props) {
 
                         <Button variant="ghost" size="sm" asChild>
                             <Link
-                                href={login()}
-                                aria-label="Acceso administradores"
+                                href={signedIn ? calendar() : login()}
+                                aria-label={panelLabel}
                             >
                                 <LogIn />
                                 <span className="hidden sm:inline">
-                                    Acceso administradores
+                                    {panelLabel}
                                 </span>
                             </Link>
                         </Button>

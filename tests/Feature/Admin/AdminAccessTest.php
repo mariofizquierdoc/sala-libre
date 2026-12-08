@@ -85,3 +85,17 @@ it('tells the frontend whether the user is an admin', function (bool $admin) {
         ->get(route('admin.calendar'))
         ->assertInertia(fn (Assert $page) => $page->where('auth.isAdmin', $admin));
 })->with([true, false]);
+
+it('sends signed-in accounts from the login page to the panel, not the public page', function (bool $admin) {
+    $user = $admin ? User::factory()->create() : User::factory()->usuario()->create();
+
+    $this->actingAs($user)->get(route('login'))->assertRedirect(route('admin.calendar'));
+})->with(['admin' => true, 'usuario' => false]);
+
+it('sends signed-in accounts from the forgot-password page to the panel', function () {
+    config(['sala_libre.password_reset' => true]);
+
+    $this->actingAs(User::factory()->create())
+        ->get(route('password.request'))
+        ->assertRedirect(route('admin.calendar'));
+});
