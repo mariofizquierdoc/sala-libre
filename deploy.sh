@@ -19,6 +19,10 @@ sudo -u www-data php artisan down --retry=15
 git fetch origin main
 git reset --hard origin/main
 
+# Drop cached config/routes from the previous release: the frontend build generates its
+# route helpers from the app's routes, and a stale route cache would hide new ones.
+sudo -u www-data php artisan optimize:clear
+
 composer install --no-dev --optimize-autoloader --no-interaction
 npm ci
 npm run build
