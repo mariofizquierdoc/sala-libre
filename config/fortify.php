@@ -142,10 +142,9 @@ return [
     |
     */
 
-    'features' => [
-        // Sala Libre v1: no public registration, email verification, 2FA or passkeys.
-        // Admins are created by other admins (or `php artisan app:create-admin`).
-        Features::resetPasswords(),
-    ],
+    // Sala Libre v1: no public registration, email verification, 2FA or passkeys.
+    // Admins are created by other admins (or `php artisan app:create-admin`).
+    // Password reset needs working email: turn it off with PASSWORD_RESET_ENABLED=false.
+    'features' => env('PASSWORD_RESET_ENABLED', true) ? [Features::resetPasswords()] : [],
 
 ];
