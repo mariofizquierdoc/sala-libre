@@ -2,24 +2,22 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Room;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
-     * Seed the application's database.
+     * Production-safe seed: the office starts with one room. Admins are created
+     * with `php artisan app:create-admin`. For sample data, run DemoSeeder.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        if (Room::withTrashed()->doesntExist()) {
+            Room::create([
+                'name' => 'Sala 1',
+                'color' => config('sala_libre.room_colors')[0],
+            ]);
+        }
     }
 }
