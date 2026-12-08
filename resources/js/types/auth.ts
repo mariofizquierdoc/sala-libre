@@ -2,6 +2,7 @@ export type User = {
     id: number;
     name: string;
     email: string;
+    role: 'admin' | 'user';
     avatar?: string;
     email_verified_at: string | null;
     created_at: string;
@@ -11,4 +12,6 @@ export type User = {
 
 export type Auth = {
     user: User;
+    /** Admins manage rooms and users, and may change any booking. */
+    isAdmin: boolean;
 };

@@ -72,7 +72,7 @@ export default function AdminCalendar({
     rooms: roomOptions,
     hasDeletedRooms,
 }: Props) {
-    const { office } = usePage().props;
+    const { office, auth } = usePage().props;
     const calendarRef = useRef<RoomCalendarHandle>(null);
     const filter = useRoomFilter(roomOptions);
 
@@ -400,7 +400,9 @@ export default function AdminCalendar({
                     </Sheet>
                     <p className="hidden text-sm text-muted-foreground md:block">
                         Arrastra sobre el calendario para crear una reserva;
-                        arrastra una reserva para moverla.
+                        {auth.isAdmin
+                            ? ' arrastra una reserva para moverla.'
+                            : ' arrastra una de tus reservas para moverla.'}
                     </p>
                     <Button
                         size="sm"
@@ -415,15 +417,23 @@ export default function AdminCalendar({
                     <Alert>
                         <AlertTitle>Aún no hay salas</AlertTitle>
                         <AlertDescription>
-                            <p>
-                                Crea una sala para empezar a registrar reservas.{' '}
-                                <Link
-                                    href={rooms.create()}
-                                    className="underline"
-                                >
-                                    Crear sala
-                                </Link>
-                            </p>
+                            {auth.isAdmin ? (
+                                <p>
+                                    Crea una sala para empezar a registrar
+                                    reservas.{' '}
+                                    <Link
+                                        href={rooms.create()}
+                                        className="underline"
+                                    >
+                                        Crear sala
+                                    </Link>
+                                </p>
+                            ) : (
+                                <p>
+                                    Pide a un administrador que cree una sala
+                                    para empezar a registrar reservas.
+                                </p>
+                            )}
                         </AlertDescription>
                     </Alert>
                 )}

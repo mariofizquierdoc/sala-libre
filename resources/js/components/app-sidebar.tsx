@@ -12,10 +12,12 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { adminFooterNavItems, adminNavItems } from '@/lib/admin-nav';
+import { adminFooterNavItems, useMainNavItems } from '@/lib/admin-nav';
 import { calendar } from '@/routes/admin';
 
 export function AppSidebar() {
+    const mainNavItems = useMainNavItems();
+
     return (
         <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader>
@@ -31,7 +33,7 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <NavMain items={adminNavItems} />
+                <NavMain items={mainNavItems} />
             </SidebarContent>
 
             <SidebarFooter>

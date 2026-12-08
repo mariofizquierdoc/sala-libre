@@ -53,7 +53,10 @@ export type BookingDetail = {
     start_time: string;
     end_time: string;
     description: string;
+    /** The current user may change it: room active, and an admin or the creator. */
     editable: boolean;
+    /** Created by the current user. */
+    owned: boolean;
     created_by: string | null;
     created_at: string | null;
     updated_by: string | null;

@@ -5,7 +5,9 @@ namespace App\Http\Requests\Admin;
 use App\Enums\EditScope;
 use App\Http\Requests\Admin\Concerns\ValidatesBookingFields;
 use App\Models\Booking;
+use Illuminate\Auth\Access\Response;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
 /**
@@ -15,6 +17,17 @@ use Illuminate\Validation\Rule;
 class UpdateBookingRequest extends FormRequest
 {
     use ValidatesBookingFields;
+
+    /**
+     * Checked before validation, so a user learns nothing about bookings they cannot change.
+     */
+    public function authorize(): Response
+    {
+        /** @var Booking $booking */
+        $booking = $this->route('booking');
+
+        return Gate::inspect('update', $booking);
+    }
 
     /**
      * @return array<string, mixed>

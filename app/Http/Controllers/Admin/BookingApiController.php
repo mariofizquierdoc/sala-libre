@@ -14,6 +14,7 @@ use App\Services\Bookings\BookingService;
 use App\Support\OfficeTime;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
 /**
@@ -47,7 +48,7 @@ class BookingApiController extends Controller
     /**
      * Everything the edit form needs, in office time.
      */
-    public function show(Booking $booking): JsonResponse
+    public function show(Request $request, Booking $booking): JsonResponse
     {
         $booking->load(['room', 'series', 'creator:id,name', 'updater:id,name']);
         $start = OfficeTime::toLocal($booking->starts_at);
@@ -62,7 +63,8 @@ class BookingApiController extends Controller
             'start_time' => $start->format('H:i'),
             'end_time' => OfficeTime::toLocal($booking->ends_at)->format('H:i'),
             'description' => $booking->description,
-            'editable' => ! $booking->room->trashed(),
+            'editable' => ! $booking->room->trashed() && $request->user()?->can('update', $booking) === true,
+            'owned' => $booking->created_by === $request->user()?->id,
             'created_by' => $booking->creator?->name,
             'created_at' => $booking->created_at ? OfficeTime::toIso($booking->created_at) : null,
             'updated_by' => $booking->updater?->name,
@@ -132,6 +134,8 @@ class BookingApiController extends Controller
 
     public function destroy(Request $request, Booking $booking): JsonResponse
     {
+        Gate::authorize('delete', $booking);
+
         if ($booking->series_id === null) {
             $this->bookings->delete($booking);
             $count = 1;
